@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Precision Lab | Engineering Intelligence</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=Inter:wght@100..900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#171f33",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "surface-variant": "#2d3449",
+                        "on-primary-fixed": "#001849",
+                        "secondary-container": "#3a4a5f",
+                        "tertiary-fixed": "#6ffbbe",
+                        "outline-variant": "#424656",
+                        "surface-bright": "#31394d",
+                        "on-primary": "#002b75",
+                        "primary-fixed-dim": "#b3c5ff",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "secondary-fixed": "#d3e4fe",
+                        "primary-container": "#0066ff",
+                        "on-error": "#690005",
+                        "on-primary-container": "#f8f7ff",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "inverse-primary": "#0054d6",
+                        "tertiary-container": "#008259",
+                        "surface-dim": "#0b1326",
+                        "on-surface-variant": "#c2c6d8",
+                        "surface-container-high": "#222a3d",
+                        "inverse-on-surface": "#283044",
+                        "inverse-surface": "#dae2fd",
+                        "surface-container-lowest": "#060e20",
+                        "background": "#0b1326",
+                        "surface-tint": "#b3c5ff",
+                        "surface-container-low": "#131b2e",
+                        "on-primary-fixed-variant": "#003fa4",
+                        "error": "#ffb4ab",
+                        "outline": "#8c90a1",
+                        "on-secondary-fixed": "#0b1c30",
+                        "on-tertiary-fixed": "#002113",
+                        "primary-fixed": "#dae1ff",
+                        "tertiary": "#4edea3",
+                        "surface-container-highest": "#2d3449",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "surface": "#0b1326",
+                        "on-tertiary": "#003824",
+                        "secondary": "#b7c8e1",
+                        "on-background": "#dae2fd",
+                        "on-tertiary-container": "#e1ffec",
+                        "on-secondary": "#213145",
+                        "on-surface": "#dae2fd",
+                        "on-secondary-container": "#a9bad3",
+                        "error-container": "#93000a",
+                        "on-error-container": "#ffdad6",
+                        "primary": "#b3c5ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .tonal-architecture-shift {
+            border: none !important;
+        }
+
+        .no-borders {
+            border: none !important;
+        }
+
+        .glass-card {
+            background: rgba(45, 52, 73, 0.7);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background text-on-background font-body selection:bg-primary-container selection:text-on-primary-container">
+    <!-- SideNavBar -->
+    <aside class="fixed left-0 top-0 h-full flex flex-col bg-slate-900 dark:bg-[#131b2e] h-screen w-64 border-r-0 z-50">
+        <div class="p-6">
+            <div class="flex items-center gap-3 mb-10">
+                <div
+                    class="w-8 h-8 bg-gradient-to-br from-primary-container to-primary flex items-center justify-center rounded-lg">
+                    <span class="material-symbols-outlined text-white text-xl"
+                        data-icon="precision_manufacturing">precision_manufacturing</span>
+                </div>
+                <div>
+                    <h1
+                        class="font-headline font-extrabold text-lg text-slate-50 dark:text-white tracking-widest uppercase">
+                        Precision Lab</h1>
+                    <p class="text-[10px] text-primary tracking-[0.2em] uppercase opacity-80">Engineering Intel</p>
+                </div>
+            </div>
+            <nav class="space-y-1">
+                <a class="flex items-center gap-3 font-headline tracking-tight text-sm bg-[#171f33] text-[#b3c5ff] border-l-4 border-[#0066FF] px-4 py-3"
+                    href="index.html">
+                    <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                    <span>Overview</span>
+                </a>
+                <a class="flex items-center gap-3 font-headline tracking-tight text-sm text-slate-400 hover:text-slate-200 px-4 py-3 transition-all duration-200 hover:bg-[#171f33]"
+                    href="repositories.html">
+                    <span class="material-symbols-outlined" data-icon="folder">folder</span>
+                    <span>Repositories</span>
+                </a>
+                <a class="flex items-center gap-3 font-headline tracking-tight text-sm text-slate-400 hover:text-slate-200 px-4 py-3 transition-all duration-200 hover:bg-[#171f33]"
+                    href="risk.html">
+                    <span class="material-symbols-outlined" data-icon="report_problem">report_problem</span>
+                    <span>Risks</span>
+                </a>
+                <a class="flex items-center gap-3 font-headline tracking-tight text-sm text-slate-400 hover:text-slate-200 px-4 py-3 transition-all duration-200 hover:bg-[#171f33]"
+                    href="Ai insights.html">
+                    <span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+                    <span>AI Insights</span>
+                </a>
+                <a class="flex items-center gap-3 font-headline tracking-tight text-sm text-slate-400 hover:text-slate-200 px-4 py-3 transition-all duration-200 hover:bg-[#171f33]"
+                    href="reports.html">
+                    <span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+                    <span>Reports</span>
+                </a>
+                <a class="flex items-center gap-3 font-headline tracking-tight text-sm text-slate-400 hover:text-slate-200 px-4 py-3 transition-all duration-200 hover:bg-[#171f33]"
+                    href="integrations.html">
+                    <span class="material-symbols-outlined" data-icon="extension">extension</span>
+                    <span>Integrations</span>
+                </a>
+            </nav>
+        </div>
+        <div class="mt-auto p-6 space-y-4">
+            <button
+                class="w-full bg-gradient-to-br from-primary-container to-primary text-on-primary-container py-3 rounded-xl font-headline font-bold text-sm shadow-lg shadow-primary-container/20 active:scale-95 transition-transform">
+                Run Diagnostics
+            </button>
+            <div class="pt-4 border-t border-outline-variant/10 space-y-1">
+                <a class="flex items-center gap-3 font-headline tracking-tight text-sm text-slate-400 hover:text-slate-200 px-4 py-2 transition-all duration-200 hover:bg-[#171f33]"
+                    href="#">
+                    <span class="material-symbols-outlined text-lg" data-icon="settings">settings</span>
+                    <span>Settings</span>
+                </a>
+                <a class="flex items-center gap-3 font-headline tracking-tight text-sm text-slate-400 hover:text-slate-200 px-4 py-2 transition-all duration-200 hover:bg-[#171f33]"
+                    href="#">
+                    <span class="material-symbols-outlined text-lg" data-icon="help">help</span>
+                    <span>Support</span>
+                </a>
+            </div>
+        </div>
+    </aside>
+    <!-- Main Content Area -->
+    <main class="ml-64 min-h-screen flex flex-col">
+        <!-- TopNavBar -->
+        <header
+            class="fixed top-0 right-0 left-64 h-16 flex justify-between items-center px-8 z-40 bg-[#0b1326]/80 backdrop-blur-xl shadow-2xl shadow-slate-950/40">
+            <div class="flex items-center gap-6">
+                <div class="relative flex items-center group">
+                    <span
+                        class="material-symbols-outlined absolute left-3 text-outline group-focus-within:text-primary transition-colors"
+                        data-icon="search">search</span>
+                    <input
+                        class="bg-surface-container-low border-none rounded-full pl-10 pr-4 py-1.5 text-sm font-body focus:ring-1 focus:ring-primary-container w-64 transition-all"
+                        placeholder="Search insights..." type="text" />
+                </div>
+            </div>
+            <div class="flex items-center gap-6">
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-tertiary"></span>
+                    <span class="text-[10px] font-headline font-bold text-tertiary tracking-widest uppercase">System
+                        Status</span>
+                </div>
+                <div class="flex items-center gap-4 text-slate-400">
+                    <button class="hover:text-white transition-all"><span class="material-symbols-outlined"
+                            data-icon="notifications">notifications</span></button>
+                    <button class="hover:text-white transition-all"><span class="material-symbols-outlined"
+                            data-icon="history">history</span></button>
+                    <button class="hover:text-white transition-all"><span class="material-symbols-outlined"
+                            data-icon="help_outline">help_outline</span></button>
+                </div>
+                <div class="h-8 w-[1px] bg-outline-variant/20 mx-2"></div>
+                <div class="flex items-center gap-3">
+                    <img alt="User Profile Avatar" class="w-8 h-8 rounded-full object-cover border border-primary/20"
+                        data-alt="portrait of a professional male engineer in a dark studio setting with subtle blue rim lighting"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDw8TCDIa7Q1yFvw-OCypMyDvIXoZ9uvhxMt6ijKVg-5-yLgFFR0JTcq_luL0sVc0MDJxE7Xm4Bk4O_RmHhfHhwc-K8dcXdpP4abJWh7FuSvQbr-W83AR1C8UcB00T_bbyK2C0nbZSHvvHaZAo0pk9BVn5fuOGR2C84tnXlwSHRQwYA21g1C4cgo01qVIfg0JZ2YxPH-WrP_cNEicq14bdxfHo4oLyl3q9g8pm1UAtwjoU6NKzdn2TIfd0Nu20FZXQqPzSwkQYyGK0" />
+                </div>
+            </div>
+        </header>
+        <!-- Dashboard Canvas -->
+        <section class="mt-16 p-8 space-y-10 max-w-[1400px] mx-auto w-full">
+            <!-- Page Header -->
+            <div class="flex justify-between items-end">
+                <div>
+                    <h2 class="font-headline text-3xl font-extrabold tracking-tight text-white">Dashboard Overview</h2>
+                    <p class="text-on-surface-variant mt-1">Real-time predictive analysis across all repositories.</p>
+                </div>
+                <div class="flex gap-3">
+                    <div class="bg-surface-container-high rounded-xl p-4 flex items-center gap-3 shadow-sm">
+                        <div
+                            class="w-10 h-10 rounded-full bg-tertiary/10 flex items-center justify-center text-tertiary">
+                            <span class="material-symbols-outlined" data-icon="update">update</span>
+                        </div>
+                        <div>
+                            <p class="text-[10px] uppercase tracking-wider text-on-surface-variant font-bold">Last Sync
+                            </p>
+                            <p class="text-sm font-headline font-medium text-white">2 mins ago</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Bento Grid Metrics -->
+            <div class="grid grid-cols-12 gap-6">
+                <!-- Code Health Score -->
+                <div
+                    class="col-span-12 md:col-span-4 bg-surface-container rounded-xl p-8 flex flex-col justify-between relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <span class="material-symbols-outlined text-8xl"
+                            data-icon="health_and_safety">health_and_safety</span>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-8">
+                            <h3 class="text-on-surface-variant text-xs font-bold tracking-[0.1em] uppercase">Code Health
+                                Score</h3>
+                            <span
+                                class="bg-tertiary-container/20 text-tertiary text-[10px] px-2 py-1 rounded-full font-bold uppercase tracking-tighter">Good</span>
+                        </div>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-6xl font-headline font-extrabold text-white">92</span>
+                            <span class="text-2xl font-headline font-bold text-on-surface-variant">%</span>
+                        </div>
+                    </div>
+                    <div class="mt-8 space-y-2">
+                        <div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+                            <div class="h-full bg-tertiary w-[92%] rounded-full shadow-[0_0_10px_rgba(78,222,163,0.5)]">
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-on-surface-variant font-medium flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[14px] text-tertiary"
+                                data-icon="trending_up">trending_up</span>
+                            +2.4% from last week
+                        </p>
+                    </div>
+                </div>
+                <!-- Risk Score -->
+                <div
+                    class="col-span-12 md:col-span-4 bg-surface-container rounded-xl p-8 flex flex-col justify-between relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <span class="material-symbols-outlined text-8xl" data-icon="warning">warning</span>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-8">
+                            <h3 class="text-on-surface-variant text-xs font-bold tracking-[0.1em] uppercase">Risk Score
+                            </h3>
+                            <span
+                                class="bg-tertiary-container/20 text-tertiary text-[10px] px-2 py-1 rounded-full font-bold uppercase tracking-tighter">Low</span>
+                        </div>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-6xl font-headline font-extrabold text-white">15</span>
+                            <span class="text-2xl font-headline font-bold text-on-surface-variant">%</span>
+                        </div>
+                    </div>
+                    <div class="mt-8 space-y-2">
+                        <div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+                            <div class="h-full bg-primary w-[15%] rounded-full"></div>
+                        </div>
+                        <p class="text-[11px] text-on-surface-variant font-medium flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[14px] text-tertiary"
+                                data-icon="trending_down">trending_down</span>
+                            -5.1% since Monday
+                        </p>
+                    </div>
+                </div>
+                <!-- Deployment Frequency -->
+                <div
+                    class="col-span-12 md:col-span-4 bg-surface-container rounded-xl p-8 flex flex-col justify-between relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <span class="material-symbols-outlined text-8xl" data-icon="speed">speed</span>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-8">
+                            <h3 class="text-on-surface-variant text-xs font-bold tracking-[0.1em] uppercase">Deployment
+                                Frequency</h3>
+                            <span
+                                class="bg-primary-container/20 text-primary text-[10px] px-2 py-1 rounded-full font-bold uppercase tracking-tighter">Optimal</span>
+                        </div>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-6xl font-headline font-extrabold text-white">4.2</span>
+                            <span class="text-sm font-headline font-bold text-on-surface-variant">/day</span>
+                        </div>
+                    </div>
+                    <div class="mt-8">
+                        <div class="flex items-end gap-1 h-8">
+                            <div class="w-2 h-3 bg-primary-container/40 rounded-sm"></div>
+                            <div class="w-2 h-5 bg-primary-container/40 rounded-sm"></div>
+                            <div class="w-2 h-4 bg-primary-container/40 rounded-sm"></div>
+                            <div class="w-2 h-6 bg-primary-container/40 rounded-sm"></div>
+                            <div class="w-2 h-8 bg-primary-container rounded-sm"></div>
+                            <div class="w-2 h-7 bg-primary-container/40 rounded-sm"></div>
+                            <div class="w-2 h-5 bg-primary-container/40 rounded-sm"></div>
+                        </div>
+                        <p class="text-[11px] text-on-surface-variant font-medium mt-2">Consistent velocity detected.
+                        </p>
+                    </div>
+                </div>
+                <!-- Bug Trends Graph -->
+                <div class="col-span-12 md:col-span-8 bg-surface-container rounded-xl p-8">
+                    <div class="flex items-center justify-between mb-10">
+                        <div>
+                            <h3 class="font-headline text-lg font-bold text-white">Bug Trends &amp; Resolution</h3>
+                            <p class="text-on-surface-variant text-sm">Predictive bug forecasting for the next 7 days.
+                            </p>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+                                <span class="text-xs text-on-surface-variant font-medium">New Bugs</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+                                <span class="text-xs text-on-surface-variant font-medium">Resolved</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="relative h-64 w-full flex items-end justify-between border-b border-outline-variant/10 pb-2">
+                        <!-- Simplified SVG Chart Representation -->
+                        <svg class="absolute inset-0 w-full h-full pr-2" preserveaspectratio="none"
+                            viewbox="0 0 100 100">
+                            <!-- Resolved Gradient Area -->
+                            <defs>
+                                <lineargradient id="areaGradient" x1="0" x2="0" y1="0" y2="1">
+                                    <stop offset="0%" stop-color="#4edea3" stop-opacity="0.2"></stop>
+                                    <stop offset="100%" stop-color="#4edea3" stop-opacity="0"></stop>
+                                </lineargradient>
+                            </defs>
+                            <path d="M0 80 Q 15 70, 30 75 T 60 40 T 100 20 L 100 100 L 0 100 Z"
+                                fill="url(#areaGradient)"></path>
+                            <path d="M0 80 Q 15 70, 30 75 T 60 40 T 100 20" fill="none" stroke="#4edea3"
+                                stroke-width="2"></path>
+                            <!-- New Bugs Line -->
+                            <path d="M0 60 Q 20 65, 40 45 T 70 55 T 100 50" fill="none" stroke="#b3c5ff"
+                                stroke-dasharray="4 2" stroke-width="2"></path>
+                        </svg>
+                        <!-- Chart Labels -->
+                        <div class="text-[10px] text-outline font-medium tracking-widest uppercase">Mon</div>
+                        <div class="text-[10px] text-outline font-medium tracking-widest uppercase">Tue</div>
+                        <div class="text-[10px] text-outline font-medium tracking-widest uppercase">Wed</div>
+                        <div class="text-[10px] text-outline font-medium tracking-widest uppercase">Thu</div>
+                        <div class="text-[10px] text-outline font-medium tracking-widest uppercase">Fri</div>
+                        <div class="text-[10px] text-outline font-medium tracking-widest uppercase">Sat</div>
+                        <div class="text-[10px] text-outline font-medium tracking-widest uppercase">Sun</div>
+                    </div>
+                </div>
+                <!-- Real-time Notifications Feed -->
+                <div class="col-span-12 md:col-span-4 bg-surface-container-low rounded-xl p-6 flex flex-col gap-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-headline text-sm font-bold text-white uppercase tracking-wider">Live Intel</h3>
+                        <span class="text-[10px] text-primary-fixed-dim font-bold animate-pulse">LIVE</span>
+                    </div>
+                    <div class="space-y-4">
+                        <!-- Notification Item -->
+                        <div class="bg-surface-container p-4 rounded-xl flex gap-4 border-l-2 border-primary">
+                            <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-primary text-lg"
+                                    data-icon="rocket_launch">rocket_launch</span>
+                            </div>
+                            <div>
+                                <p class="text-xs text-white font-semibold">Deployment Success</p>
+                                <p class="text-[11px] text-on-surface-variant mt-0.5">App-Main v2.4.1 pushed to
+                                    production.</p>
+                                <p class="text-[9px] text-outline mt-2 font-medium">12:42 PM</p>
+                            </div>
+                        </div>
+                        <!-- Notification Item -->
+                        <div class="bg-surface-container p-4 rounded-xl flex gap-4 border-l-2 border-error">
+                            <div class="w-8 h-8 rounded-full bg-error/10 flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-error text-lg"
+                                    data-icon="bug_report">bug_report</span>
+                            </div>
+                            <div>
+                                <p class="text-xs text-white font-semibold">New Risk Detected</p>
+                                <p class="text-[11px] text-on-surface-variant mt-0.5">Memory leak predicted in
+                                    Repo-X/Auth.</p>
+                                <p class="text-[9px] text-outline mt-2 font-medium">12:38 PM</p>
+                            </div>
+                        </div>
+                        <!-- Notification Item -->
+                        <div class="bg-surface-container p-4 rounded-xl flex gap-4 border-l-2 border-tertiary">
+                            <div class="w-8 h-8 rounded-full bg-tertiary/10 flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-tertiary text-lg"
+                                    data-icon="auto_awesome">auto_awesome</span>
+                            </div>
+                            <div>
+                                <p class="text-xs text-white font-semibold">AI Insight Ready</p>
+                                <p class="text-[11px] text-on-surface-variant mt-0.5">New optimization strategy for DB
+                                    queries.</p>
+                                <p class="text-[9px] text-outline mt-2 font-medium">12:15 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button
+                        class="w-full py-2 text-[11px] font-bold text-on-surface-variant hover:text-white transition-colors bg-surface-container-high/40 rounded-lg mt-auto">
+                        View All Activity
+                    </button>
+                </div>
+            </div>
+            <!-- Focus Areas / Recent Repos -->
+            <div class="space-y-6">
+                <h3 class="font-headline text-xl font-extrabold text-white">Critical Focus Areas</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-surface-container rounded-xl overflow-hidden group">
+                        <div class="h-32 w-full overflow-hidden relative">
+                            <img class="w-full h-full object-cover opacity-40 group-hover:scale-110 transition-transform duration-500"
+                                data-alt="abstract high-tech server room background with glowing blue circuit paths and binary data patterns"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxpEZNZvc4LrOIs_WNDJ4zMlPYpt9-4Y3ceuZYSPHgagoyO9LBUX-_2XuIbL5Wl8v4OQBlfbvFD4I3d_lTumP45JOmxqbnZY6sfYnqZ4YY6pUiDsuwTe-fM__e9eDT5z3wL2estWrq04wwUij8zqQEn4PZHiwBwyGVT5i4YYT-b_hEeAZY8p985b-yy7F334wpHiSyiFfBGDQk54vg9RFfg9XVYW-bYGwiSQkFvgEgFEe0lCS52ZkoHZOTJ0KUiwSjyWdm8faBKyw" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent"></div>
+                            <div class="absolute bottom-4 left-6">
+                                <h4 class="font-headline font-bold text-white">Main Core API</h4>
+                                <p class="text-[10px] text-primary-fixed uppercase tracking-widest font-bold">Priority
+                                    One</p>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-2 space-y-4">
+                            <div class="flex justify-between text-xs">
+                                <span class="text-on-surface-variant">Stability</span>
+                                <span class="text-tertiary font-bold">98%</span>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                                <span class="text-on-surface-variant">Vulnerabilities</span>
+                                <span class="text-white font-bold">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-surface-container rounded-xl overflow-hidden group">
+                        <div class="h-32 w-full overflow-hidden relative">
+                            <img class="w-full h-full object-cover opacity-40 group-hover:scale-110 transition-transform duration-500"
+                                data-alt="abstract representation of cloud computing with connected nodes and floating geometric shapes in deep blue and teal"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdcMOn9vpaCS1oIiomZzB4KKTfPq83V8meXhAAct9GOHYZv2v4N8CYrlLgUUpk7wU_GvSbDjvoowWVoVktpZmm7khROiRudkaUxsj0YoYEN1GCPsAYF0Yw3ExjPFdbXral5ea58HyujS4z5bfHvcYS3upoXzBnysuF96pZCA2_J8qrVEx_lk5zy2Ix828BEonGjx_aYamNlqahysbeMAwkMWrAWQgvLgZ74BwnHN0_2ogTYsfreDVHTqdk4PVtwfzVh-pvgOZhKR0" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent"></div>
+                            <div class="absolute bottom-4 left-6">
+                                <h4 class="font-headline font-bold text-white">User Auth Micro</h4>
+                                <p class="text-[10px] text-error uppercase tracking-widest font-bold">Warning Level</p>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-2 space-y-4">
+                            <div class="flex justify-between text-xs">
+                                <span class="text-on-surface-variant">Stability</span>
+                                <span class="text-error font-bold">72%</span>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                                <span class="text-on-surface-variant">Vulnerabilities</span>
+                                <span class="text-error font-bold">2</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-surface-container rounded-xl overflow-hidden group">
+                        <div class="h-32 w-full overflow-hidden relative">
+                            <img class="w-full h-full object-cover opacity-40 group-hover:scale-110 transition-transform duration-500"
+                                data-alt="extreme close up of high precision microchip motherboard with glowing orange and blue electrical paths"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuZaqiS9EOHbKGyTGGHsorKXxeFI6dEdfzGajf0AsPcFaHcipPBXD5Tg_DB0MC7EbuRH6wACIUAhPvFpXviurksM7kTs1NZwp1JNnDA-WBPa8Z-2qj-v-c3iyENrauPrlClCRHsjwWN-PjEH5ZVzQhoJVK_7cu29Zl8JHcmzXLaHkIN_dMpVOGF6stJRnauNfo3b1pQ5I9iVkzUfcavHgOBdQKvPC6_5rjpvdD2lXCx5nmR0rwEAGP2zt2xDRe5PMiLuzZaeu3PyA" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-surface-container to-transparent"></div>
+                            <div class="absolute bottom-4 left-6">
+                                <h4 class="font-headline font-bold text-white">Payment Gateway</h4>
+                                <p class="text-[10px] text-tertiary uppercase tracking-widest font-bold">Secure</p>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-2 space-y-4">
+                            <div class="flex justify-between text-xs">
+                                <span class="text-on-surface-variant">Stability</span>
+                                <span class="text-tertiary font-bold">99.9%</span>
+                            </div>
+                            <div class="flex justify-between text-xs">
+                                <span class="text-on-surface-variant">Vulnerabilities</span>
+                                <span class="text-white font-bold">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Footer Credits / Version -->
+        <footer
+            class="mt-auto p-8 flex justify-between items-center text-[10px] font-headline font-bold text-outline uppercase tracking-widest">
+            <div>Precision Lab © 2024 Engineering Intelligence</div>
+            <div class="flex gap-6">
+                <a class="hover:text-primary transition-colors" href="#">Privacy Protocol</a>
+                <a class="hover:text-primary transition-colors" href="#">v4.8.2-delta</a>
+            </div>
+        </footer>
+    </main>
+</body>
+
+</html>

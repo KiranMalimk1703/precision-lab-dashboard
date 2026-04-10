@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Repository Insights Panel | Precision Lab</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#171f33",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "surface-variant": "#2d3449",
+                        "on-primary-fixed": "#001849",
+                        "secondary-container": "#3a4a5f",
+                        "tertiary-fixed": "#6ffbbe",
+                        "outline-variant": "#424656",
+                        "surface-bright": "#31394d",
+                        "on-primary": "#002b75",
+                        "primary-fixed-dim": "#b3c5ff",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "secondary-fixed": "#d3e4fe",
+                        "primary-container": "#0066ff",
+                        "on-error": "#690005",
+                        "on-primary-container": "#f8f7ff",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "inverse-primary": "#0054d6",
+                        "tertiary-container": "#008259",
+                        "surface-dim": "#0b1326",
+                        "on-surface-variant": "#c2c6d8",
+                        "surface-container-high": "#222a3d",
+                        "inverse-on-surface": "#283044",
+                        "inverse-surface": "#dae2fd",
+                        "surface-container-lowest": "#060e20",
+                        "background": "#0b1326",
+                        "surface-tint": "#b3c5ff",
+                        "surface-container-low": "#131b2e",
+                        "on-primary-fixed-variant": "#003fa4",
+                        "error": "#ffb4ab",
+                        "outline": "#8c90a1",
+                        "on-secondary-fixed": "#0b1c30",
+                        "on-tertiary-fixed": "#002113",
+                        "primary-fixed": "#dae1ff",
+                        "tertiary": "#4edea3",
+                        "surface-container-highest": "#2d3449",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "surface": "#0b1326",
+                        "on-tertiary": "#003824",
+                        "secondary": "#b7c8e1",
+                        "on-background": "#dae2fd",
+                        "on-tertiary-container": "#e1ffec",
+                        "on-secondary": "#213145",
+                        "on-surface": "#dae2fd",
+                        "on-secondary-container": "#a9bad3",
+                        "error-container": "#93000a",
+                        "on-error-container": "#ffdad6",
+                        "primary": "#b3c5ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .tonal-architecture-shift {
+            transition: background-color 0.3s ease;
+        }
+
+        .no-borders {
+            border: none !important;
+        }
+
+        .glass-effect {
+            backdrop-filter: blur(12px);
+            background: rgba(45, 52, 73, 0.7);
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-surface font-body selection:bg-primary/30">
+    <!-- SideNavBar Shell -->
+    <aside
+        class="fixed left-0 top-0 h-full flex flex-col bg-slate-900 dark:bg-[#131b2e] h-screen w-64 border-r-0 z-50 font-manrope tracking-tight text-sm">
+        <div class="p-6 flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-white"
+                    data-icon="precision_manufacturing">precision_manufacturing</span>
+            </div>
+            <div>
+                <h1 class="font-manrope font-extrabold text-lg text-slate-50 dark:text-white tracking-widest uppercase">
+                    Precision Lab</h1>
+                <p class="text-[10px] text-primary uppercase tracking-widest opacity-70">Engineering Intel</p>
+            </div>
+        </div>
+        <nav class="flex-1 mt-4 px-2 space-y-1">
+            <a class="flex items-center text-slate-400 hover:text-slate-200 px-4 py-3 transition-colors hover:bg-[#171f33] transition-all duration-200 rounded-xl group"
+                href="index.html">
+                <span class="material-symbols-outlined mr-3" data-icon="dashboard">dashboard</span>
+                <span>Overview</span>
+            </a>
+            <a class="flex items-center bg-[#171f33] text-[#b3c5ff] border-l-4 border-[#0066FF] px-4 py-3 rounded-r-xl group"
+                href="repositories.html">
+                <span class="material-symbols-outlined mr-3" data-icon="folder"
+                    style="font-variation-settings: 'FILL' 1;">folder</span>
+                <span class="font-bold">Repositories</span>
+            </a>
+            <a class="flex items-center text-slate-400 hover:text-slate-200 px-4 py-3 transition-colors hover:bg-[#171f33] transition-all duration-200 rounded-xl group"
+                href="risk.html">
+                <span class="material-symbols-outlined mr-3" data-icon="report_problem">report_problem</span>
+                <span>Risks</span>
+            </a>
+            <a class="flex items-center text-slate-400 hover:text-slate-200 px-4 py-3 transition-colors hover:bg-[#171f33] transition-all duration-200 rounded-xl group"
+                href="Ai insights.html">
+                <span class="material-symbols-outlined mr-3" data-icon="psychology">psychology</span>
+                <span>AI Insights</span>
+            </a>
+            <a class="flex items-center text-slate-400 hover:text-slate-200 px-4 py-3 transition-colors hover:bg-[#171f33] transition-all duration-200 rounded-xl group"
+                href="reports.html">
+                <span class="material-symbols-outlined mr-3" data-icon="assessment">assessment</span>
+                <span>Reports</span>
+            </a>
+            <a class="flex items-center text-slate-400 hover:text-slate-200 px-4 py-3 transition-colors hover:bg-[#171f33] transition-all duration-200 rounded-xl group"
+                href="integrations.html">
+                <span class="material-symbols-outlined mr-3" data-icon="extension">extension</span>
+                <span>Integrations</span>
+            </a>
+        </nav>
+        <div class="mt-auto p-4 space-y-4">
+            <button
+                class="w-full py-3 bg-gradient-to-br from-primary-container to-primary text-on-primary-container font-bold rounded-xl shadow-lg shadow-primary-container/20 flex items-center justify-center gap-2 transform transition hover:scale-[0.98] active:opacity-80">
+                <span class="material-symbols-outlined text-sm" data-icon="diagnostics">diagnosis</span>
+                Run Diagnostics
+            </button>
+            <div class="pt-4 border-t border-outline-variant/10 space-y-1">
+                <a class="flex items-center text-slate-400 hover:text-slate-200 px-4 py-2 transition-colors text-xs uppercase tracking-widest font-semibold group"
+                    href="#">
+                    <span class="material-symbols-outlined mr-3 text-lg" data-icon="settings">settings</span>
+                    Settings
+                </a>
+                <a class="flex items-center text-slate-400 hover:text-slate-200 px-4 py-2 transition-colors text-xs uppercase tracking-widest font-semibold group"
+                    href="#">
+                    <span class="material-symbols-outlined mr-3 text-lg" data-icon="help">help</span>
+                    Support
+                </a>
+            </div>
+        </div>
+    </aside>
+    <!-- TopNavBar Shell -->
+    <header
+        class="fixed top-0 right-0 left-64 flex justify-between items-center px-8 h-16 z-40 bg-[#0b1326]/80 backdrop-blur-xl shadow-2xl shadow-slate-950/40">
+        <div class="flex items-center flex-1 max-w-xl">
+            <div
+                class="relative w-full focus-within:ring-1 focus-within:ring-[#0066FF] rounded-lg bg-surface-container-low transition-all">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg"
+                    data-icon="search">search</span>
+                <input
+                    class="w-full bg-transparent border-none focus:ring-0 text-sm py-2 pl-10 pr-4 text-on-surface placeholder-slate-500"
+                    placeholder="Search repositories, commits, or tickets..." type="text" />
+            </div>
+        </div>
+        <div class="flex items-center space-x-6">
+            <div class="flex items-center space-x-4">
+                <button class="text-slate-400 hover:text-white transition-all">
+                    <span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+                </button>
+                <button class="text-slate-400 hover:text-white transition-all">
+                    <span class="material-symbols-outlined" data-icon="history">history</span>
+                </button>
+                <button class="text-slate-400 hover:text-white transition-all">
+                    <span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+                </button>
+            </div>
+            <div class="h-8 w-[1px] bg-outline-variant/20"></div>
+            <div class="flex items-center space-x-3">
+                <button
+                    class="px-4 py-1.5 rounded-lg text-primary bg-surface-container-high font-manrope text-sm font-medium hover:bg-surface-container-highest transition-colors">
+                    System Status
+                </button>
+                <button
+                    class="px-4 py-1.5 rounded-lg bg-primary-container text-on-primary-container font-manrope text-sm font-medium hover:opacity-90 transition-opacity">
+                    Create Ticket
+                </button>
+                <img alt="User Profile Avatar" class="w-8 h-8 rounded-full border border-primary/20"
+                    data-alt="Close-up professional headshot of a developer in a modern office with soft blue ambient lighting"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6TazvhbTFOgXp4FCv4GN4OxdllmAum2YS6v1lhzpAHon_QROejV_F57JmtejWhgvW8LPVlS1pjF8STYVP9ZUwo8DpSMuz8crFS5JfciLakpQOH2RnRMt7D1enn-fdCKCnqMZVKGiBeW_AXr9sdTUpzlGqwRcjcENbCIL1WasGr0epMPBv0tB7c5CeTOugB7mKQV7DV2bdz-793qZYau2BVAvAj650rQY1V4dN_i0xQn58BNu059jmsH2d3fp5YP8pvQJ2oex5bRg" />
+            </div>
+        </div>
+    </header>
+    <!-- Main Content Canvas -->
+    <main class="ml-64 mt-16 p-8 min-h-screen bg-surface">
+        <!-- Dashboard Header -->
+        <section class="mb-10 flex justify-between items-end">
+            <div>
+                <h2 class="font-headline font-extrabold text-3xl tracking-tight text-on-surface mb-2">Repository
+                    Intelligence</h2>
+                <p class="text-on-surface-variant font-body">Deep telemetry for 124 active repositories across 8 global
+                    teams.</p>
+            </div>
+            <div class="flex gap-3">
+                <div
+                    class="flex items-center gap-2 px-4 py-2 bg-surface-container-low rounded-xl text-sm font-medium text-on-surface-variant">
+                    <span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
+                    <span>Filter By:</span>
+                    <select class="bg-transparent border-none focus:ring-0 text-on-surface text-sm cursor-pointer p-0">
+                        <option>Team: All</option>
+                        <option>Team: Alpha</option>
+                        <option>Team: DevOps</option>
+                    </select>
+                    <div class="w-[1px] h-4 bg-outline-variant/30"></div>
+                    <select class="bg-transparent border-none focus:ring-0 text-on-surface text-sm cursor-pointer p-0">
+                        <option>Risk: All Levels</option>
+                        <option>Risk: Critical</option>
+                        <option>Risk: Healthy</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+        <!-- Insights Summary Bento -->
+        <section class="grid grid-cols-12 gap-6 mb-10">
+            <!-- Major Health KPI -->
+            <div class="col-span-12 md:col-span-4 bg-surface-container rounded-xl p-6 relative overflow-hidden group">
+                <div class="absolute -right-4 -top-4 opacity-5 group-hover:scale-110 transition-transform duration-500">
+                    <span class="material-symbols-outlined text-9xl text-tertiary"
+                        data-icon="health_and_safety">health_and_safety</span>
+                </div>
+                <label
+                    class="text-[10px] uppercase tracking-[0.1em] text-on-surface-variant font-bold block mb-4">Overall
+                    Fleet Health</label>
+                <div class="flex items-end gap-3 mb-4">
+                    <span class="text-5xl font-headline font-extrabold text-tertiary">94.2%</span>
+                    <span class="text-tertiary-fixed text-sm mb-1">+2.4% vs LY</span>
+                </div>
+                <div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+                    <div class="bg-tertiary h-full w-[94.2%]"></div>
+                </div>
+                <p class="mt-4 text-xs text-on-surface-variant">Radon Maintainability: <span
+                        class="text-on-surface font-semibold">Grade A</span> (Avg)</p>
+            </div>
+            <!-- Risk Distribution -->
+            <div
+                class="col-span-12 md:col-span-5 bg-surface-container-low rounded-xl p-6 flex flex-col justify-between">
+                <div>
+                    <label
+                        class="text-[10px] uppercase tracking-[0.1em] text-on-surface-variant font-bold block mb-4">Risk
+                        Distribution (PyDriller)</label>
+                    <div class="flex items-center gap-6 h-12">
+                        <div class="flex-1">
+                            <div class="flex justify-between text-[10px] mb-1">
+                                <span class="text-on-surface-variant">Churn Rate</span>
+                                <span class="text-error">High</span>
+                            </div>
+                            <div class="h-1 bg-error-container/20 rounded-full">
+                                <div class="bg-error h-full w-3/4"></div>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex justify-between text-[10px] mb-1">
+                                <span class="text-on-surface-variant">Commit Frequency</span>
+                                <span class="text-tertiary">Optimal</span>
+                            </div>
+                            <div class="h-1 bg-tertiary-container/20 rounded-full">
+                                <div class="bg-tertiary h-full w-1/2"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex gap-4 pt-4 border-t border-outline-variant/10">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-error"></span>
+                        <span class="text-[10px] text-on-surface-variant uppercase tracking-wider">Critical: 4</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-primary"></span>
+                        <span class="text-[10px] text-on-surface-variant uppercase tracking-wider">Medium: 18</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-tertiary"></span>
+                        <span class="text-[10px] text-on-surface-variant uppercase tracking-wider">Stable: 102</span>
+                    </div>
+                </div>
+            </div>
+            <!-- AI Insight Mini -->
+            <div
+                class="col-span-12 md:col-span-3 bg-gradient-to-br from-[#171f33] to-[#0066ff33] rounded-xl p-6 border border-[#0066FF1a]">
+                <div class="flex items-center gap-2 text-primary mb-3">
+                    <span class="material-symbols-outlined text-sm" data-icon="auto_awesome">auto_awesome</span>
+                    <span class="text-[10px] uppercase font-bold tracking-widest">AI Anomaly Detection</span>
+                </div>
+                <p class="text-sm leading-relaxed text-on-surface">
+                    "Repo <span class="font-mono text-primary">core-services</span> shows a <span class="text-error">34%
+                        surge</span> in complexity (Radon) over the last 72 hours."
+                </p>
+                <button class="mt-4 text-xs font-bold text-primary hover:underline transition-all">Review Diff
+                    →</button>
+            </div>
+        </section>
+        <!-- Repository Intelligence Table -->
+        <section class="bg-surface-container rounded-xl overflow-hidden">
+            <div class="p-6 border-b border-outline-variant/10 flex justify-between items-center">
+                <h3 class="font-headline font-bold text-lg">Active Repositories</h3>
+                <div class="flex gap-2">
+                    <button
+                        class="p-2 hover:bg-surface-container-high rounded-lg transition-colors text-on-surface-variant">
+                        <span class="material-symbols-outlined text-lg" data-icon="file_download">file_download</span>
+                    </button>
+                    <button
+                        class="p-2 hover:bg-surface-container-high rounded-lg transition-colors text-on-surface-variant">
+                        <span class="material-symbols-outlined text-lg" data-icon="more_vert">more_vert</span>
+                    </button>
+                </div>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-separate border-spacing-y-4 px-6">
+                    <thead>
+                        <tr class="text-on-surface-variant uppercase text-[10px] tracking-widest font-bold">
+                            <th class="pb-2 pl-4">Repository</th>
+                            <th class="pb-2">Last Activity</th>
+                            <th class="pb-2">Code Complexity</th>
+                            <th class="pb-2">Commit Trend</th>
+                            <th class="pb-2">Risk Status</th>
+                            <th class="pb-2 pr-4 text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Row 1 -->
+                        <tr class="group transition-all hover:bg-surface-container-highest rounded-xl cursor-pointer">
+                            <td class="py-4 pl-4 rounded-l-xl">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center">
+                                        <span class="material-symbols-outlined text-sm text-primary"
+                                            data-icon="code">code</span>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-sm text-on-surface">core-api-service</div>
+                                        <div class="text-[10px] text-on-surface-variant">Platform Team • Main branch
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-4">
+                                <div class="text-sm">14m ago</div>
+                                <div class="text-[10px] text-on-surface-variant">by <span
+                                        class="text-primary hover:underline">j.doe</span></div>
+                            </td>
+                            <td class="py-4">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-tertiary font-bold font-mono">A</span>
+                                    <div class="w-16 h-1.5 bg-surface-container-high rounded-full">
+                                        <div class="bg-tertiary h-full w-[88%] rounded-full"></div>
+                                    </div>
+                                    <span class="text-[10px] text-on-surface-variant">1.44 CC</span>
+                                </div>
+                            </td>
+                            <td class="py-4">
+                                <div class="flex items-end gap-1 h-6">
+                                    <div class="w-1 bg-primary/20 h-2 rounded-t-sm"></div>
+                                    <div class="w-1 bg-primary/40 h-3 rounded-t-sm"></div>
+                                    <div class="w-1 bg-primary/60 h-5 rounded-t-sm"></div>
+                                    <div class="w-1 bg-primary/80 h-4 rounded-t-sm"></div>
+                                    <div class="w-1 bg-primary h-6 rounded-t-sm"></div>
+                                </div>
+                            </td>
+                            <td class="py-4">
+                                <span
+                                    class="px-3 py-1 bg-tertiary-container/20 text-tertiary text-[10px] font-bold uppercase tracking-wider rounded-full">Healthy</span>
+                            </td>
+                            <td class="py-4 pr-4 text-right rounded-r-xl">
+                                <button class="text-on-surface-variant group-hover:text-primary transition-colors">
+                                    <span class="material-symbols-outlined" data-icon="open_in_new">open_in_new</span>
+                                </button>
+                            </td>
+                        </tr>
+                        <!-- Row 2 -->
+                        <tr class="group transition-all hover:bg-surface-container-highest rounded-xl cursor-pointer">
+                            <td class="py-4 pl-4 rounded-l-xl">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center">
+                                        <span class="material-symbols-outlined text-sm text-error"
+                                            data-icon="layers">layers</span>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-sm text-on-surface">legacy-auth-module</div>
+                                        <div class="text-[10px] text-on-surface-variant">Security Team • hotfix/v2.1
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-4">
+                                <div class="text-sm">2h 45m ago</div>
+                                <div class="text-[10px] text-on-surface-variant">by <span
+                                        class="text-primary hover:underline">s.chen</span></div>
+                            </td>
+                            <td class="py-4">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-error font-bold font-mono">D</span>
+                                    <div class="w-16 h-1.5 bg-surface-container-high rounded-full">
+                                        <div class="bg-error h-full w-[42%] rounded-full"></div>
+                                    </div>
+                                    <span class="text-[10px] text-on-surface-variant">12.4 CC</span>
+                                </div>
+                            </td>
+                            <td class="py-4">
+                                <div class="flex items-end gap-1 h-6">
+                                    <div class="w-1 bg-error/20 h-5 rounded-t-sm"></div>
+                                    <div class="w-1 bg-error/40 h-6 rounded-t-sm"></div>
+                                    <div class="w-1 bg-error/60 h-6 rounded-t-sm"></div>
+                                    <div class="w-1 bg-error/80 h-5 rounded-t-sm"></div>
+                                    <div class="w-1 bg-error h-2 rounded-t-sm"></div>
+                                </div>
+                            </td>
+                            <td class="py-4">
+                                <span
+                                    class="px-3 py-1 bg-error-container/20 text-error text-[10px] font-bold uppercase tracking-wider rounded-full">At
+                                    Risk</span>
+                            </td>
+                            <td class="py-4 pr-4 text-right rounded-r-xl">
+                                <button class="text-on-surface-variant group-hover:text-primary transition-colors">
+                                    <span class="material-symbols-outlined" data-icon="warning">warning</span>
+                                </button>
+                            </td>
+                        </tr>
+                        <!-- Row 3 -->
+                        <tr class="group transition-all hover:bg-surface-container-highest rounded-xl cursor-pointer">
+                            <td class="py-4 pl-4 rounded-l-xl">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center">
+                                        <span class="material-symbols-outlined text-sm text-primary-fixed-dim"
+                                            data-icon="cloud">cloud</span>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-sm text-on-surface">infra-terragrunt-live</div>
+                                        <div class="text-[10px] text-on-surface-variant">DevOps Team • Master</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-4">
+                                <div class="text-sm">Yesterday</div>
+                                <div class="text-[10px] text-on-surface-variant">by <span
+                                        class="text-primary hover:underline">bot-deploy</span></div>
+                            </td>
+                            <td class="py-4">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-primary-fixed-dim font-bold font-mono">B</span>
+                                    <div class="w-16 h-1.5 bg-surface-container-high rounded-full">
+                                        <div class="bg-primary-fixed-dim h-full w-[72%] rounded-full"></div>
+                                    </div>
+                                    <span class="text-[10px] text-on-surface-variant">3.12 CC</span>
+                                </div>
+                            </td>
+                            <td class="py-4">
+                                <div class="flex items-end gap-1 h-6">
+                                    <div class="w-1 bg-on-surface-variant/20 h-2 rounded-t-sm"></div>
+                                    <div class="w-1 bg-on-surface-variant/20 h-2 rounded-t-sm"></div>
+                                    <div class="w-1 bg-on-surface-variant/20 h-1 rounded-t-sm"></div>
+                                    <div class="w-1 bg-on-surface-variant/20 h-2 rounded-t-sm"></div>
+                                    <div class="w-1 bg-on-surface-variant/20 h-3 rounded-t-sm"></div>
+                                </div>
+                            </td>
+                            <td class="py-4">
+                                <span
+                                    class="px-3 py-1 bg-surface-variant text-on-surface-variant text-[10px] font-bold uppercase tracking-wider rounded-full">Stable</span>
+                            </td>
+                            <td class="py-4 pr-4 text-right rounded-r-xl">
+                                <button class="text-on-surface-variant group-hover:text-primary transition-colors">
+                                    <span class="material-symbols-outlined" data-icon="open_in_new">open_in_new</span>
+                                </button>
+                            </td>
+                        </tr>
+                        <!-- Row 4 -->
+                        <tr class="group transition-all hover:bg-surface-container-highest rounded-xl cursor-pointer">
+                            <td class="py-4 pl-4 rounded-l-xl">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center">
+                                        <span class="material-symbols-outlined text-sm text-tertiary"
+                                            data-icon="terminal">terminal</span>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-sm text-on-surface">data-pipeline-v3</div>
+                                        <div class="text-[10px] text-on-surface-variant">Data Team • dev-streaming</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-4">
+                                <div class="text-sm">5m ago</div>
+                                <div class="text-[10px] text-on-surface-variant">by <span
+                                        class="text-primary hover:underline">m.vasquez</span></div>
+                            </td>
+                            <td class="py-4">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-tertiary font-bold font-mono">A</span>
+                                    <div class="w-16 h-1.5 bg-surface-container-high rounded-full">
+                                        <div class="bg-tertiary h-full w-[92%] rounded-full"></div>
+                                    </div>
+                                    <span class="text-[10px] text-on-surface-variant">1.02 CC</span>
+                                </div>
+                            </td>
+                            <td class="py-4">
+                                <div class="flex items-end gap-1 h-6">
+                                    <div class="w-1 bg-primary/20 h-1 rounded-t-sm"></div>
+                                    <div class="w-1 bg-primary/40 h-2 rounded-t-sm"></div>
+                                    <div class="w-1 bg-primary/60 h-4 rounded-t-sm"></div>
+                                    <div class="w-1 bg-primary/80 h-5 rounded-t-sm"></div>
+                                    <div class="w-1 bg-primary h-6 rounded-t-sm"></div>
+                                </div>
+                            </td>
+                            <td class="py-4">
+                                <span
+                                    class="px-3 py-1 bg-tertiary-container/20 text-tertiary text-[10px] font-bold uppercase tracking-wider rounded-full">Healthy</span>
+                            </td>
+                            <td class="py-4 pr-4 text-right rounded-r-xl">
+                                <button class="text-on-surface-variant group-hover:text-primary transition-colors">
+                                    <span class="material-symbols-outlined" data-icon="open_in_new">open_in_new</span>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <!-- Pagination / Load More Footer -->
+            <div class="p-4 bg-surface-container-low/50 flex justify-center">
+                <button
+                    class="flex items-center gap-2 px-6 py-2 text-xs font-bold uppercase tracking-widest text-primary-fixed-dim hover:text-white transition-colors">
+                    Load More Repositories
+                    <span class="material-symbols-outlined text-sm" data-icon="expand_more">expand_more</span>
+                </button>
+            </div>
+        </section>
+        <!-- Contextual Detailed Insight Panel -->
+        <section class="mt-10 grid grid-cols-12 gap-8">
+            <div class="col-span-12 lg:col-span-8">
+                <div class="bg-surface-container rounded-xl p-8 border border-outline-variant/10">
+                    <div class="flex justify-between items-start mb-8">
+                        <div>
+                            <span class="text-[10px] text-primary font-bold uppercase tracking-widest block mb-1">Commit
+                                Trends (PyDriller Engine)</span>
+                            <h4 class="font-headline font-bold text-2xl">Aggregate Intelligence Velocity</h4>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="flex items-center gap-2">
+                                <div class="w-3 h-3 rounded-full bg-primary"></div>
+                                <span class="text-xs text-on-surface-variant">New Features</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-3 h-3 rounded-full bg-secondary"></div>
+                                <span class="text-xs text-on-surface-variant">Maintenance</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Simplified Visual Graph Area -->
+                    <div class="h-64 flex items-end gap-2 relative">
+                        <!-- Horizontal Grid Lines -->
+                        <div class="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-[0.03]">
+                            <div class="border-t border-on-surface w-full"></div>
+                            <div class="border-t border-on-surface w-full"></div>
+                            <div class="border-t border-on-surface w-full"></div>
+                            <div class="border-t border-on-surface w-full"></div>
+                        </div>
+                        <!-- Bars for visual representation -->
+                        <div
+                            class="flex-1 bg-primary/20 hover:bg-primary/40 transition-all rounded-t-sm h-[60%] relative group">
+                            <div
+                                class="absolute -top-8 left-1/2 -translate-x-1/2 bg-surface-container-high px-2 py-1 rounded text-[10px] hidden group-hover:block whitespace-nowrap">
+                                Week 1: 42 Commits</div>
+                        </div>
+                        <div class="flex-1 bg-primary/30 hover:bg-primary/50 transition-all rounded-t-sm h-[80%]"></div>
+                        <div class="flex-1 bg-primary/20 hover:bg-primary/40 transition-all rounded-t-sm h-[45%]"></div>
+                        <div class="flex-1 bg-primary/60 hover:bg-primary/80 transition-all rounded-t-sm h-[95%]"></div>
+                        <div class="flex-1 bg-primary/40 hover:bg-primary/60 transition-all rounded-t-sm h-[65%]"></div>
+                        <div class="flex-1 bg-secondary/40 hover:bg-secondary/60 transition-all rounded-t-sm h-[30%]">
+                        </div>
+                        <div class="flex-1 bg-primary/80 hover:bg-primary transition-all rounded-t-sm h-[75%]"></div>
+                        <div class="flex-1 bg-primary/20 hover:bg-primary/40 transition-all rounded-t-sm h-[50%]"></div>
+                        <div class="flex-1 bg-secondary/30 hover:bg-secondary/50 transition-all rounded-t-sm h-[40%]">
+                        </div>
+                        <div class="flex-1 bg-primary/50 hover:bg-primary/70 transition-all rounded-t-sm h-[85%]"></div>
+                        <div class="flex-1 bg-primary/30 hover:bg-primary/50 transition-all rounded-t-sm h-[55%]"></div>
+                        <div class="flex-1 bg-primary/90 hover:bg-primary transition-all rounded-t-sm h-[90%]"></div>
+                    </div>
+                    <div
+                        class="flex justify-between mt-4 text-[10px] text-on-surface-variant uppercase tracking-widest font-bold">
+                        <span>Jun 01</span>
+                        <span>Jun 07</span>
+                        <span>Jun 14</span>
+                        <span>Jun 21</span>
+                        <span>Jun 28</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-span-12 lg:col-span-4 flex flex-col gap-6">
+                <!-- Radon Complexity Summary -->
+                <div class="bg-surface-container-high rounded-xl p-6">
+                    <h5 class="text-sm font-bold mb-4 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary text-lg"
+                            data-icon="psychology">psychology</span>
+                        Radon Complexity Hotspots
+                    </h5>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-on-surface-variant">payment_processor.py</span>
+                            <span class="text-error font-mono font-bold text-xs">Grade F</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-on-surface-variant">user_session_manager.js</span>
+                            <span class="text-error font-mono font-bold text-xs">Grade E</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-on-surface-variant">legacy_migration_tool.go</span>
+                            <span class="text-primary-fixed-dim font-mono font-bold text-xs">Grade C</span>
+                        </div>
+                    </div>
+                    <button
+                        class="w-full mt-6 py-2 border border-outline-variant/30 rounded-lg text-[10px] uppercase font-bold tracking-widest hover:bg-surface-variant transition-colors">
+                        View Full Radon Report
+                    </button>
+                </div>
+                <!-- Active Contributors Card -->
+                <div class="bg-surface-container rounded-xl p-6 relative overflow-hidden">
+                    <div class="relative z-10">
+                        <h5 class="text-sm font-bold mb-4">Top contributors (30d)</h5>
+                        <div class="flex -space-x-3 mb-4">
+                            <img alt="Contributor" class="w-8 h-8 rounded-full border-2 border-surface-container"
+                                data-alt="Portrait of a smiling male engineer with glasses in a tech workshop environment"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPNc2MAtiJUm1vo9oZ2rN4BvJxislHZqiBEDdtnePYSmtZ534wCqTvUqQE-9TPAhNn7fksDUO7069F8l6bfHmmwviehsNWcJfJ5FvOPzvRUY1O9764bHdC-f8QlM3LRBtYrMWez7CJqKsHvcmo_dQtwVsOIABDFNRxBVvF57k1FekY28P7PQO4fZ7eJXNRYA42lxY1sFkrbhzESf0xUks4FhgvenVH93raxosGZd2fAbJeIIWh1Ly-D2tq7gTyKLhV_iX2ULjT56U" />
+                            <img alt="Contributor" class="w-8 h-8 rounded-full border-2 border-surface-container"
+                                data-alt="Portrait of a confident female lead developer in a bright collaborative space"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2VkH9_ongg2or4zsYPMDOWs_KEdE728FqhfOE179myc5yyaKvlvxUvwYRMTToEm9qanqQW_m7Kbb63ExAlZt3aue3RAsPdgtiFFBFbxG9hk5BiIkIBC3eMeE7xF9-AkaqT-cNOPLN0yvQGjLE_6hJhsh8wqCbJ0MBrK6gcDb6EqHAGzbphuOi-OeQGDu66pvqPb5LLHEyBF3LX776XjQr7CW9d5YE9wVSvZ7Op6HZWm716EodxtqoevAftOIqA-SR0Xlreg_rVyM" />
+                            <img alt="Contributor" class="w-8 h-8 rounded-full border-2 border-surface-container"
+                                data-alt="Close-up of a middle-aged male developer looking at a computer screen with code reflections"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGpULrpMmvuUp7NAqQumXImVzC_iq_bd6i3D7YW5H97cplPQJfDEvwa2Jz4dXGtC35iWRsuwbxH7c1kkLt4T2XR2zZySAP3oPVcu-O_x69yTKuCKQBDTsoQfnOBr4G6hL8TXU5qca5B9rJk_wHW6aY6DPonXSHZvi7LQ6sCCXhXMFY-gN_4VaMeMWU8_4INah_v3KuQmwn7bv86hyzOSdQ9meyX9R98VtHVAe6-fyOD4wWJRmuRZ-PlS_XssJngggiCeVjQUw3vVw" />
+                            <div
+                                class="w-8 h-8 rounded-full border-2 border-surface-container bg-surface-container-high flex items-center justify-center text-[10px] font-bold">
+                                +12</div>
+                        </div>
+                        <p class="text-[10px] text-on-surface-variant leading-tight">Increased activity in <span
+                                class="text-on-surface">platform-ops</span> requires additional PR reviewers.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
